@@ -1,0 +1,4 @@
+order_id,customer_id,order_date,amount,category,channel,discount_pct,is_returned
+O1001,C0001,2026-09-02,86.50,Grocery,Web,0,false
+O1002,C0001,2026-10-01,142.00,Electronics,Store,10,false
+O1003,C0002,2026-05-17,58.25,Fashion,Mobile App,25,true

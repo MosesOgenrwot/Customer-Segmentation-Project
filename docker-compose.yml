@@ -1,0 +1,53 @@
+# Starts PostgreSQL, the application and a Caddy web server.
+#   Local:       APP_DOMAIN=http://troyreece   (add "127.0.0.1 troyreece" to your hosts file) -> http://troyreece
+#   Production:  APP_DOMAIN=troyreece.com      (DNS A record -> this server) -> https://troyreece.com with automatic HTTPS
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: segmentation
+      POSTGRES_USER: segmentation
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-too}
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U segmentation"]
+      interval: 5s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql://segmentation:${POSTGRES_PASSWORD:-change-me-too}@db:5432/segmentation
+      STORAGE_DIR: /srv/app/storage
+    volumes:
+      - models:/srv/app/storage
+
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:-http://troyreece}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  dbdata:
+  models:
+  caddy_data:
+  caddy_config:

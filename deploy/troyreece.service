@@ -1,0 +1,14 @@
+[Unit]
+Description=Troyreece Customer Intelligence
+After=network.target
+
+[Service]
+User=www-data
+WorkingDirectory=/opt/troyreece
+EnvironmentFile=/opt/troyreece/.env
+ExecStartPre=/opt/troyreece/.venv/bin/python -m app.cli bootstrap
+ExecStart=/opt/troyreece/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 2 --proxy-headers
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

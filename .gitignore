@@ -1,0 +1,138 @@
+# Troyreece Customer Segmentation
+# Keep source code, deployment files, documentation, screenshots,
+# data templates, and .env.example in Git.
+
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.tox/
+.nox/
+
+# Environment variables and secrets
+.env
+.env.example
+!.env.example
+!.env.template
+!.env.sample
+secrets/
+credentials/
+*.pem
+*.key
+*.p12
+*.pfx
+token.json
+service-account*.json
+
+# Local configuration overrides
+*.local
+*.local.*
+config.local.*
+settings.local.*
+
+# Logs and runtime files
+*.log
+logs/
+log/
+*.pid
+*.sock
+
+# Local databases and backups
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.sqlite-journal
+*.bak
+*.backup
+*.dump
+
+# Generated data and user uploads
+data/raw/
+data/processed/
+data/generated/
+data/local/
+uploads/
+*.parquet
+*.feather
+
+# Trained models, checkpoints, and generated artifacts
+artifacts/
+checkpoints/
+model_artifacts/
+*.joblib
+*.pkl
+*.pickle
+*.onnx
+*.pt
+*.pth
+*.h5
+*.keras
+*.safetensors
+
+# Vector stores / local indexes (if added later)
+chroma_db/
+vectorstore/
+vector_store/
+faiss_index/
+*.faiss
+
+# Python packaging and build output
+build/
+dist/
+.eggs/
+*.egg-info/
+wheels/
+pip-wheel-metadata/
+
+# Test and coverage output
+.coverage
+.coverage.*
+htmlcov/
+coverage/
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Frontend dependencies/build output (if a separate frontend is added)
+node_modules/
+.npm/
+.pnpm-store/
+.next/
+.nuxt/
+.svelte-kit/
+
+# Local Docker overrides and volumes
+docker-compose.override.yml
+.docker/
+# Do not ignore the main compose file or Dockerfile.
+
+# Local IDE/editor settings
+.idea/
+.vscode/
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+*.swp
+*.swo
+*~
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+tmp/
+temp/
+.cache/

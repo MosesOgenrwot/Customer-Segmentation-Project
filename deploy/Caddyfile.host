@@ -1,0 +1,5 @@
+# Use when the app runs directly on the host (not in Docker): Caddy forwards to 127.0.0.1:8000.
+{$APP_DOMAIN:http://troyreece} {
+	encode gzip zstd
+	reverse_proxy 127.0.0.1:8000
+}
